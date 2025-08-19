@@ -1,0 +1,21 @@
+{
+  "routes": [
+    {
+      "id": "hello_route",
+      "match": {
+        "hosts": ["api.local"],
+        "paths": ["/v1/hello", "/v1/hello/*"],
+        "methods": ["GET"]
+      },
+      "upstreams": [
+        { "url": "http://localhost:18081", "weight": 100 }
+      ],
+      "policies": {
+        "auth": { "api_key": true },
+        "rate_limit": { "key": "header:x-api-key", "limit": 10, "window_seconds": 60 },
+        "timeout_ms": 2000,
+        "retry": { "attempts": 0, "per_try_timeout_ms": 500 }
+      }
+    }
+  ]
+}

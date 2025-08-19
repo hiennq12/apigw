@@ -1,0 +1,11 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    restart: unless-stopped
+
+  mock-upstream:
+    image: hashicorp/http-echo:0.2.3
+    command: ["-listen", ":5678", "-text", "hello from upstream"]
+    ports: ["18081:5678"]
+    restart: unless-stopped

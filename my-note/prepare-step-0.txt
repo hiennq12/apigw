@@ -1,0 +1,26 @@
+# run docker if start test
+# dừng và xoá containers/volumes cũ
+docker compose -f deploy/docker-compose/dev.yml down -v
+
+# kéo sẵn image để tránh lỗi mạng lúc up
+docker pull redis:7-alpine
+docker pull hashicorp/http-echo:0.2.3
+
+# chạy lên
+docker compose -f deploy/docker-compose/dev.yml up -d
+
+# check result
+# xem container
+docker ps
+
+# upstream phải trả "hello from upstream"
+curl -i http://localhost:18081
+
+# kiểm tra redis (có thể exec vào container)
+docker exec -it $(docker ps -qf "ancestor=redis:7-alpine") redis-cli ping
+# -> PONG
+
+# giải thích các cấu hình config
+restart: unless-stopped = “tự bật lại mọi lúc, trừ khi mình đã stop bằng tay”.
+
+command: [...] = nói cho container nghe ở cổng nào và trả text gì, viết dạng mảng để chắc chắn & gọn.
